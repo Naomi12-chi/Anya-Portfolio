@@ -13,7 +13,7 @@ export const site = {
   location: "Nigeria",
   // TODO: replace with your real email address.
   email: "omobachinemerem@gmail.com",
-  resumePath: "/documents/resume.pdf",
+  resumePath: "/documents/Omoba Naomi Chinemerem - Full Stack Developer Resume.docx",
   portrait: "/images/portrait.jpeg",
   socials: [
     // TODO: replace with your real GitHub profile URL.
