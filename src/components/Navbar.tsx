@@ -97,11 +97,12 @@ export function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={reduceMotion ? false : { height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="overflow-hidden border-t border-cream/10 bg-ink md:hidden"
+            initial={reduceMotion ? false : { opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={reduceMotion ? undefined : { opacity: 0, height: 0 }}
+            transition={{ duration: 0.2, ease: "easeInOut" }}
+            className="border-t border-cream/10 bg-ink md:hidden"
+            style={{ overflow: "visible" }}
           >
             <ul className="shell flex flex-col gap-1 py-4">
               {navItems.map((item) => (
