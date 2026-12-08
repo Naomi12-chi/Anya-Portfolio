@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
 import { navItems, site } from "@/data/site";
 
@@ -9,7 +8,6 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
-  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -94,45 +92,39 @@ export function Navbar() {
         </button>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={reduceMotion ? undefined : { opacity: 0, height: 0 }}
-            transition={{ duration: 0.2, ease: "easeInOut" }}
-            className="border-t border-cream/10 bg-ink md:hidden"
-            style={{ overflow: "visible" }}
-          >
-            <ul className="shell flex flex-col gap-1 py-4">
-              {navItems.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className={`block rounded-lg px-2 py-3 text-base transition-colors hover:bg-ink-soft ${
-                      active === item.id ? "text-blush" : "text-cream/90"
-                    }`}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-              <li className="mt-2">
+      {open && (
+        <div
+          className="border-t border-cream/10 bg-ink md:hidden animate-slide-down"
+          style={{ animationDuration: "150ms" }}
+        >
+          <ul className="shell flex flex-col gap-1 py-4">
+            {navItems.map((item) => (
+              <li key={item.id}>
                 <a
-                  href={site.resumePath}
-                  download
+                  href={item.href}
                   onClick={() => setOpen(false)}
-                  className="inline-flex items-center gap-2 rounded-full bg-blush px-5 py-2.5 text-sm font-semibold text-ink"
+                  className={`block rounded-lg px-2 py-3 text-base transition-colors hover:bg-ink-soft ${
+                    active === item.id ? "text-blush" : "text-cream/90"
+                  }`}
                 >
-                  <Download className="h-4 w-4" />
-                  Download Resume
+                  {item.label}
                 </a>
               </li>
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            ))}
+            <li className="mt-2">
+              <a
+                href={site.resumePath}
+                download
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center gap-2 rounded-full bg-blush px-5 py-2.5 text-sm font-semibold text-ink"
+              >
+                <Download className="h-4 w-4" />
+                Download Resume
+              </a>
+            </li>
+          </ul>
+        </div>
+      )}
     </header>
   );
 }
